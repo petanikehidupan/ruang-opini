@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Petani Kehidupan</title><meta name="description" content="Tulisan opini Petani Kehidupan">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Source+Serif+4:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Source+Serif+4:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f7f9f4;--fg:#1c2b20;--mute:#5c6b5f;--line:#cfdac8;--hijau:#1f4d32;--padi:#e5b53b;--link:#1f4d32}
 @media (prefers-color-scheme:dark){:root{--bg:#121c16;--fg:#e3ebe2;--mute:#9aac9d;--line:#2d4134;--link:#e5b53b}}
@@ -18,23 +18,36 @@ main{padding-top:1rem;padding-bottom:3rem}
 article{padding:2rem 0;border-bottom:1px solid var(--line)}
 h2{margin:0 0 .25rem;font-size:1.7rem}h2 a{color:var(--fg);text-decoration:none}h2 a:hover{text-decoration:underline;text-decoration-color:var(--padi)}
 small{color:var(--mute)}a{color:var(--link)}a:focus-visible{outline:3px solid var(--padi)}
+header .filosofi{margin:1rem 0 1.5rem;font-style:italic;font-size:1.15rem;line-height:1.7}
+nav{display:flex;flex-wrap:wrap;gap:1.5rem}nav a{color:#fff;text-decoration:none;padding:.25rem 0;border-bottom:3px solid transparent}nav a[aria-current]{border-color:var(--padi)}
+.judul{margin:2rem 0 0;font-size:1.25rem;border-bottom:3px solid var(--padi)}.pilihan h2{font-size:2.2rem}
 img{display:block;max-width:100%;height:auto;margin:1rem 0 .25rem}.ket{display:block}
 .isi{white-space:pre-wrap;overflow-wrap:anywhere}
 footer{color:var(--mute);font-size:.95rem;padding-bottom:2rem}
 </style></head><body>
-<header><div class="wrap"><h1><a href="#">Petani Kehidupan</a></h1><p>Catatan opini tentang apa yang tumbuh di sekitar kita.</p></div><div class="sawah"></div></header>
+<header><div class="wrap"><h1><a href="#">Petani Kehidupan</a></h1><p class="filosofi">Setiap realitas adalah ladang untuk dibaca.<br>Setiap pemikiran adalah benih untuk disemai.<br>Dan setiap tulisan adalah ikhtiar menumbuhkan kesadaran.</p></div><nav class="wrap"><a href="#">Beranda</a><a href="#tulisan">Semua Tulisan</a><a href="#tentang">Tentang</a></nav><div class="sawah"></div></header>
 <main class="wrap">Memuat tulisan…</main>
 <footer class="wrap">© Petani Kehidupan</footer>
 <script>
 const m=document.querySelector("main");let posts=[];
 function el(t,x,c){const e=document.createElement(t);e.textContent=x||"";if(c)e.className=c;return e}
 function link(x,h){const l=el("a",x);l.href=h;return l}
-function show(){const id=decodeURIComponent(location.hash.slice(1)),list=id?posts.filter(p=>p.id===id):posts;
-m.replaceChildren();if(id)m.append(el("p"),link("Kembali ke semua tulisan","#"));
-if(!list.length)m.append(el("p","Belum ada tulisan."));
-for(const p of list){const a=el("article"),h=el("h2");h.append(link(p.title,"#"+encodeURIComponent(p.id)));
-const b=String(p.body);a.append(h,el("small",new Date(p.date).toLocaleDateString("id-ID",{dateStyle:"long"})));if(p.image){const g=el("img");g.src=p.image;g.alt=p.caption||p.title;g.loading="lazy";a.append(g);if(p.caption)a.append(el("small",p.caption,"ket"))}a.append(el("p",id||b.length<220?b:b.slice(0,220)+"…","isi"));
-if(!id&&b.length>=220)a.append(link("Baca selengkapnya","#"+encodeURIComponent(p.id)));m.append(a)}
+function card(p,full,cls){const a=el("article","",cls),h=el("h2");h.append(link(p.title,"#"+encodeURIComponent(p.id)));
+a.append(h,el("small",new Date(p.date).toLocaleDateString("id-ID",{dateStyle:"long"})));
+if(p.image){const g=el("img");g.src=p.image;g.alt=p.caption||p.title;a.append(g);if(p.caption)a.append(el("small",p.caption,"ket"))}
+const b=String(p.body),cut=!full&&b.length>220;a.append(el("p",cut?b.slice(0,220)+"…":b,"isi"));
+if(cut)a.append(link("Baca selengkapnya","#"+encodeURIComponent(p.id)));return a}
+function section(title,list,cls){if(title)m.append(el("h3",title,"judul"));for(const p of list)m.append(card(p,false,cls))}
+function show(){const id=decodeURIComponent(location.hash.slice(1));m.replaceChildren();
+for(const l of document.querySelectorAll("nav a")){l.removeAttribute("aria-current");if(l.getAttribute("href")===(id?"#"+id:"#"))l.setAttribute("aria-current","page")}
+if(id==="tentang"){const a=el("article");a.append(el("h2","Tentang"),el("p",about,"isi"));m.append(a)}
+else if(id&&id!=="tulisan"){const p=posts.find(x=>x.id===id);m.append(p?card(p,true):el("p","Tulisan tidak ditemukan."))}
+else if(!posts.length)m.append(el("p","Belum ada tulisan."));
+else if(id)section("Semua tulisan",posts);
+else{const f=posts.filter(p=>p.featured).slice(0,3),r=posts.filter(p=>!f.includes(p)).slice(0,5);
+if(f.length)section("Artikel pilihan",f,"pilihan");if(r.length)section("Tulisan terbaru",r)}
 scrollTo(0,0)}
-fetch("posts.json").then(r=>r.json()).then(d=>{posts=d;onhashchange=show;show()}).catch(()=>m.textContent="Gagal memuat tulisan. Muat ulang halaman.");
+let about="";
+Promise.all([fetch("posts.json").then(r=>r.json()),fetch("pages/tentang.json").then(r=>r.json()).catch(()=>({}))])
+.then(([d,t])=>{posts=d;about=t.body||"Belum diisi.";onhashchange=show;show()}).catch(()=>m.textContent="Gagal memuat tulisan. Muat ulang halaman.");
 </script></body></html>

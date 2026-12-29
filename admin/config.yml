@@ -14,6 +14,16 @@ collections:
     fields:
       - {label: Judul, name: title, widget: string}
       - {label: Tanggal, name: date, widget: datetime}
+      - {label: Artikel pilihan, name: featured, widget: boolean, default: false, required: false}
       - {label: Gambar, name: image, widget: image, required: false}
       - {label: Keterangan gambar, name: caption, widget: string, required: false}
       - {label: Isi, name: body, widget: text}
+  - name: halaman
+    label: Halaman
+    files:
+      - name: tentang
+        label: Tentang
+        file: pages/tentang.json
+        format: json
+        fields:
+          - {label: Isi, name: body, widget: text}
