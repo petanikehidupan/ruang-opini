@@ -1,0 +1,17 @@
+backend:
+  name: github
+  repo: petanikehidupan/ruang-opini
+  branch: main
+media_folder: images
+public_folder: /images
+collections:
+  - name: tulisan
+    label: Tulisan
+    folder: content
+    create: true
+    format: json
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: Judul, name: title, widget: string}
+      - {label: Tanggal, name: date, widget: datetime}
+      - {label: Isi, name: body, widget: text}

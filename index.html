@@ -1,0 +1,16 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Petani Kehidupan</title>
+<style>
+body{margin:auto;max-width:40rem;padding:1.5rem;font:18px/1.7 Georgia,serif;background:#f3f5f4;color:#17242b}
+h1{border-bottom:4px double;font-size:2.4rem}h1 a{color:inherit;text-decoration:none}
+a{color:#1d5c8f}article{border-bottom:1px solid #c5ced0;padding-bottom:1rem}.isi{white-space:pre-wrap;overflow-wrap:anywhere}
+</style></head><body><h1><a href="#">Petani Kehidupan</a></h1><main>Memuat…</main>
+<script>
+const m=document.querySelector("main");let posts=[];
+function el(t,x,c){const e=document.createElement(t);e.textContent=x||"";if(c)e.className=c;return e}
+function show(){const id=decodeURIComponent(location.hash.slice(1)),list=id?posts.filter(p=>p.id===id):posts;
+m.replaceChildren();if(!list.length)m.append(el("p","Belum ada tulisan."));
+for(const p of list){const a=el("article"),h=el("h2"),l=el("a",p.title);l.href="#"+encodeURIComponent(p.id);h.append(l);
+const b=String(p.body);a.append(h,el("small",new Date(p.date).toLocaleDateString("id-ID",{dateStyle:"long"})),el("p",id||b.length<200?b:b.slice(0,200)+"…","isi"));m.append(a)}
+scrollTo(0,0)}
+fetch("posts.json").then(r=>r.json()).then(d=>{posts=d;onhashchange=show;show()}).catch(()=>m.textContent="Gagal memuat tulisan.");
+</script></body></html>
