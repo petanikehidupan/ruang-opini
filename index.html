@@ -1,16 +1,39 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Petani Kehidupan</title>
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petani Kehidupan</title><meta name="description" content="Tulisan opini Petani Kehidupan">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Source+Serif+4:wght@400&display=swap" rel="stylesheet">
 <style>
-body{margin:auto;max-width:40rem;padding:1.5rem;font:18px/1.7 Georgia,serif;background:#f3f5f4;color:#17242b}
-h1{border-bottom:4px double;font-size:2.4rem}h1 a{color:inherit;text-decoration:none}
-a{color:#1d5c8f}article{border-bottom:1px solid #c5ced0;padding-bottom:1rem}.isi{white-space:pre-wrap;overflow-wrap:anywhere}
-</style></head><body><h1><a href="#">Petani Kehidupan</a></h1><main>Memuat…</main>
+:root{--bg:#f7f9f4;--fg:#1c2b20;--mute:#5c6b5f;--line:#cfdac8;--hijau:#1f4d32;--padi:#e5b53b;--link:#1f4d32}
+@media (prefers-color-scheme:dark){:root{--bg:#121c16;--fg:#e3ebe2;--mute:#9aac9d;--line:#2d4134;--link:#e5b53b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:1.125rem/1.75 "Source Serif 4",Georgia,serif}
+header{background:var(--hijau);color:#fff}
+.wrap{max-width:42rem;margin:auto;padding:0 1.25rem}
+header .wrap{padding-top:3.5rem;padding-bottom:1.5rem}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.15}
+h1{margin:0;font-size:clamp(2.4rem,9vw,4rem)}h1 a{color:inherit;text-decoration:none}
+header p{margin:.5rem 0 0;color:#cfe0d2}
+.sawah{height:56px;background:repeating-radial-gradient(ellipse 70% 100% at 30% 100%,var(--padi) 0 3px,transparent 3px 14px)}
+main{padding-top:1rem;padding-bottom:3rem}
+article{padding:2rem 0;border-bottom:1px solid var(--line)}
+h2{margin:0 0 .25rem;font-size:1.7rem}h2 a{color:var(--fg);text-decoration:none}h2 a:hover{text-decoration:underline;text-decoration-color:var(--padi)}
+small{color:var(--mute)}a{color:var(--link)}a:focus-visible{outline:3px solid var(--padi)}
+.isi{white-space:pre-wrap;overflow-wrap:anywhere}
+footer{color:var(--mute);font-size:.95rem;padding-bottom:2rem}
+</style></head><body>
+<header><div class="wrap"><h1><a href="#">Petani Kehidupan</a></h1><p>Catatan opini tentang apa yang tumbuh di sekitar kita.</p></div><div class="sawah"></div></header>
+<main class="wrap">Memuat tulisan…</main>
+<footer class="wrap">© Petani Kehidupan</footer>
 <script>
 const m=document.querySelector("main");let posts=[];
 function el(t,x,c){const e=document.createElement(t);e.textContent=x||"";if(c)e.className=c;return e}
+function link(x,h){const l=el("a",x);l.href=h;return l}
 function show(){const id=decodeURIComponent(location.hash.slice(1)),list=id?posts.filter(p=>p.id===id):posts;
-m.replaceChildren();if(!list.length)m.append(el("p","Belum ada tulisan."));
-for(const p of list){const a=el("article"),h=el("h2"),l=el("a",p.title);l.href="#"+encodeURIComponent(p.id);h.append(l);
-const b=String(p.body);a.append(h,el("small",new Date(p.date).toLocaleDateString("id-ID",{dateStyle:"long"})),el("p",id||b.length<200?b:b.slice(0,200)+"…","isi"));m.append(a)}
+m.replaceChildren();if(id)m.append(el("p"),link("Kembali ke semua tulisan","#"));
+if(!list.length)m.append(el("p","Belum ada tulisan."));
+for(const p of list){const a=el("article"),h=el("h2");h.append(link(p.title,"#"+encodeURIComponent(p.id)));
+const b=String(p.body);a.append(h,el("small",new Date(p.date).toLocaleDateString("id-ID",{dateStyle:"long"})),el("p",id||b.length<220?b:b.slice(0,220)+"…","isi"));
+if(!id&&b.length>=220)a.append(link("Baca selengkapnya","#"+encodeURIComponent(p.id)));m.append(a)}
 scrollTo(0,0)}
-fetch("posts.json").then(r=>r.json()).then(d=>{posts=d;onhashchange=show;show()}).catch(()=>m.textContent="Gagal memuat tulisan.");
+fetch("posts.json").then(r=>r.json()).then(d=>{posts=d;onhashchange=show;show()}).catch(()=>m.textContent="Gagal memuat tulisan. Muat ulang halaman.");
 </script></body></html>
