@@ -13,6 +13,8 @@ collections:
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     fields:
       - {label: Judul, name: title, widget: string}
+      - {label: Penulis, name: author, widget: string, default: Tri Wahyuningsih}
+      - {label: Kategori, name: category, widget: select, required: false, options: [Pendidikan, Sosial, Ekonomi, Politik, "Perempuan & Keluarga", Perspektif Islam, Lingkungan, Ketahanan Pangan]}
       - {label: Tanggal, name: date, widget: datetime}
       - {label: Artikel pilihan, name: featured, widget: boolean, default: false, required: false}
       - {label: Gambar, name: image, widget: image, required: false}
