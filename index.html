@@ -18,6 +18,7 @@ main{padding-top:1rem;padding-bottom:3rem}
 article{padding:2rem 0;border-bottom:1px solid var(--line)}
 h2{margin:0 0 .25rem;font-size:1.7rem}h2 a{color:var(--fg);text-decoration:none}h2 a:hover{text-decoration:underline;text-decoration-color:var(--padi)}
 small{color:var(--mute)}a{color:var(--link)}a:focus-visible{outline:3px solid var(--padi)}
+img{display:block;max-width:100%;height:auto;margin:1rem 0 .25rem}.ket{display:block}
 .isi{white-space:pre-wrap;overflow-wrap:anywhere}
 footer{color:var(--mute);font-size:.95rem;padding-bottom:2rem}
 </style></head><body>
@@ -32,7 +33,7 @@ function show(){const id=decodeURIComponent(location.hash.slice(1)),list=id?post
 m.replaceChildren();if(id)m.append(el("p"),link("Kembali ke semua tulisan","#"));
 if(!list.length)m.append(el("p","Belum ada tulisan."));
 for(const p of list){const a=el("article"),h=el("h2");h.append(link(p.title,"#"+encodeURIComponent(p.id)));
-const b=String(p.body);a.append(h,el("small",new Date(p.date).toLocaleDateString("id-ID",{dateStyle:"long"})),el("p",id||b.length<220?b:b.slice(0,220)+"…","isi"));
+const b=String(p.body);a.append(h,el("small",new Date(p.date).toLocaleDateString("id-ID",{dateStyle:"long"})));if(p.image){const g=el("img");g.src=p.image;g.alt=p.caption||p.title;g.loading="lazy";a.append(g);if(p.caption)a.append(el("small",p.caption,"ket"))}a.append(el("p",id||b.length<220?b:b.slice(0,220)+"…","isi"));
 if(!id&&b.length>=220)a.append(link("Baca selengkapnya","#"+encodeURIComponent(p.id)));m.append(a)}
 scrollTo(0,0)}
 fetch("posts.json").then(r=>r.json()).then(d=>{posts=d;onhashchange=show;show()}).catch(()=>m.textContent="Gagal memuat tulisan. Muat ulang halaman.");

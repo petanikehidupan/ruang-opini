@@ -14,4 +14,6 @@ collections:
     fields:
       - {label: Judul, name: title, widget: string}
       - {label: Tanggal, name: date, widget: datetime}
+      - {label: Gambar, name: image, widget: image, required: false}
+      - {label: Keterangan gambar, name: caption, widget: string, required: false}
       - {label: Isi, name: body, widget: text}
