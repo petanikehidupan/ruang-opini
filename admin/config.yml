@@ -19,7 +19,7 @@ collections:
       - {label: Artikel pilihan, name: featured, widget: boolean, default: false, required: false}
       - {label: Gambar, name: image, widget: image, required: false}
       - {label: Keterangan gambar, name: caption, widget: string, required: false}
-      - {label: Isi, name: body, widget: text}
+      - {label: Isi, name: body, widget: markdown}
   - name: halaman
     label: Halaman
     files:
@@ -28,4 +28,4 @@ collections:
         file: pages/tentang.json
         format: json
         fields:
-          - {label: Isi, name: body, widget: text}
+          - {label: Isi, name: body, widget: markdown}

@@ -28,6 +28,7 @@ nav{display:flex;flex-wrap:wrap;gap:1.5rem}nav a{color:#fff;text-decoration:none
 .nilai{border-left:4px solid var(--padi);padding-left:1rem;margin:1.5rem 0}.nilai h3,.nilai p{margin:0}
 .kat a{display:inline-block;margin:0 .5rem .5rem 0;padding:.2rem .8rem;border:1px solid var(--line);border-radius:2rem;text-decoration:none}
 footer.wrap{padding-top:1.5rem;border-top:3px solid var(--padi)}
+.teks{overflow-wrap:anywhere}.teks blockquote{margin:1rem 0;padding-left:1rem;border-left:4px solid var(--padi);font-style:italic}
 img{display:block;max-width:100%;height:auto;margin:1rem 0 .25rem}.ket{display:block}
 .isi{white-space:pre-wrap;overflow-wrap:anywhere}
 footer{color:var(--mute);font-size:.95rem;padding-bottom:2rem}
@@ -35,14 +36,17 @@ footer{color:var(--mute);font-size:.95rem;padding-bottom:2rem}
 <header><div class="wrap"><h1><a href="#">Petani Kehidupan</a></h1><p class="filosofi">Setiap realitas adalah ladang untuk dibaca.<br>Setiap pemikiran adalah benih untuk disemai.<br>Dan setiap tulisan adalah ikhtiar menumbuhkan kesadaran.</p></div><nav class="wrap"><a href="#">Beranda</a><a href="#tulisan">Arsip Opini</a><a href="#tentang">Tentang</a></nav><div class="sawah"></div></header>
 <main class="wrap">Memuat tulisan…</main>
 <footer class="wrap"><strong>Petani Kehidupan</strong><br>Menanam Gagasan, Menumbuhkan Kesadaran.<br><a href="#tentang">Tentang</a><br>© 2026 Petani Kehidupan</footer>
+<script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.3.1/dist/purify.min.js"></script>
 <script>
 const m=document.querySelector("main");let posts=[];
 function el(t,x,c){const e=document.createElement(t);e.textContent=x||"";if(c)e.className=c;return e}
 function link(x,h){const l=el("a",x);l.href=h;return l}
+function md(x){const d=el("div","","teks");d.innerHTML=DOMPurify.sanitize(marked.parse(String(x||""),{breaks:true}));return d}
 function card(p,full,cls){const a=el("article","",cls),h=el("h2");h.append(link(p.title,"#"+encodeURIComponent(p.id)));
 a.append(h,el("small",[p.author||"Tri Wahyuningsih",new Date(p.date).toLocaleDateString("id-ID",{dateStyle:"long"}),p.category].filter(Boolean).join(" | ")));
 if(p.image){const g=el("img");g.src=p.image;g.alt=p.caption||p.title;a.append(g);if(p.caption)a.append(el("small",p.caption,"ket"))}
-const b=String(p.body),cut=!full&&b.length>220;a.append(el("p",cut?b.slice(0,220)+"…":b,"isi"));
+const t=md(p.body),b=t.textContent.trim(),cut=!full&&b.length>220;a.append(full?t:el("p",cut?b.slice(0,220)+"…":b,"isi"));
 if(cut)a.append(link("Baca selengkapnya","#"+encodeURIComponent(p.id)));return a}
 function section(title,list,cls){if(title)m.append(el("h3",title,"judul"));for(const p of list)m.append(card(p,false,cls))}
 const KAT=["Pendidikan","Sosial","Ekonomi","Politik","Perempuan & Keluarga","Perspektif Islam","Lingkungan","Ketahanan Pangan"];
@@ -50,7 +54,7 @@ function chips(){const d=el("div","","kat");for(const k of KAT)d.append(link(k,"
 function profil(){const d=el("div","","nilai");d.append(el("h3","Tri Wahyuningsih"),el("p","Pegiat Literasi & Media. Ruang ini menjadi tempat menuangkan kegelisahan, membaca realitas, dan menyemai gagasan melalui tulisan."));return d}
 function show(){const id=decodeURIComponent(location.hash.slice(1));m.replaceChildren();
 for(const l of document.querySelectorAll("nav a")){l.removeAttribute("aria-current");if(l.getAttribute("href")===(id?"#"+id:"#"))l.setAttribute("aria-current","page")}
-if(id==="tentang"){const a=el("article");a.append(el("h2","Tentang"),el("p",about,"isi"));
+if(id==="tentang"){const a=el("article");a.append(el("h2","Tentang"),md(about));
 for(const [j,k] of [["Ruang Gagasan","Tempat menyemai pemikiran."],["Membaca Realitas","Memahami persoalan kehidupan."],["Ikhtiar Perubahan","Menawarkan solusi melalui perspektif Islam."]]){const d=el("div","","nilai");d.append(el("h3",j),el("p",k));a.append(d)}a.append(el("h3","Profil penulis","judul"),profil());m.append(a)}
 else if(id.startsWith("kategori:")){const k=id.slice(9),l=posts.filter(p=>p.category===k);m.append(chips());section(k,l);if(!l.length)m.append(el("p","Belum ada tulisan di kategori ini."))}
 else if(id&&id!=="tulisan"){const p=posts.find(x=>x.id===id);m.append(p?card(p,true):el("p","Tulisan tidak ditemukan."))}
